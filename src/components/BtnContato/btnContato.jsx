@@ -4,16 +4,21 @@ import './btnContato.css';
 const BtnContato = () => {
     const handleClick = () => {
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const assunto = encodeURIComponent('[Contato via Site] Assunto:');
         if (isMobile) {
-            window.location.href = 'mailto:mc.castilho@unesp.br';
+            window.location.href = `mailto:apoio@semac.cc?subject=${assunto}`;
         } else {
-            window.open('https://mail.google.com/mail/?view=cm&to=mc.castilho@unesp.br', '_blank');
+            window.open(`https://mail.google.com/mail/?view=cm&to=apoio@semac.cc&su=${assunto}`, '_blank');
         }
     };
 
     return (
-        <div>
-            <button className="btn sombreamentoBtn" onClick={handleClick}>Contato</button>
+        <div className="btnContatoWrapper">
+            <button className="btn sombreamentoBtn" onClick={handleClick}>
+                <span className="btnPrompt" aria-hidden="true">&gt;</span>
+                <span>Entre em contato</span>
+                <span className="cursorTerminal" aria-hidden="true">_</span>
+            </button>
         </div>
     );
 };

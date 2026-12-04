@@ -1,70 +1,74 @@
 :root {
   background-color: var(--vermelhoAuxDiretoria);
-  font-family: 'Bungee', sans-serif;
+  font-family: 'Quantico', sans-serif;
 }
 
 .conteinerPagina{
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 3.5rem 1rem 6rem;
 }
 
-
-/* Animação das ondas decorativas — desce 24px no meio do ciclo */
-@keyframes floatDown {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(24px); }
-}
-
-/* Animação das ondas decorativas — sobe 24px no meio do ciclo */
-@keyframes floatUp {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-24px); }
-}
-
-.WaveDown {
+.background {
   position: fixed;
-  left: 0;
-  bottom: 0;
-  z-index: -1; /* Fica atrás de todo o conteúdo */
-
-  /* [Responsividade] Largura fluida: mínimo 180px, escala com a viewport (55vw),
-     máximo 775px — as ondas se ajustam sem transbordar a tela */
-  width: clamp(180px, 55vw, 775px);
-
-  animation: floatDown 3s ease-in-out infinite;
-}
-
-.WaveUp {
-  position: fixed;
-  right: 0;
   top: 0;
-  z-index: -1; /* Fica atrás de todo o conteúdo */
-
-  /* [Responsividade] Mesma lógica da WaveDown */
-  width: clamp(180px, 55vw, 775px);
-
-  animation: floatUp 3s ease-in-out infinite;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: #181818 url('../../assets/FundoGridVerde.jpg') center / cover no-repeat;
 }
 
-.logo {
-  /* [Responsividade] min() escolhe o menor valor: 845px no desktop,
-     85vw no mobile — o logo nunca ultrapassa 85% da largura da tela */
-  width: min(845px, 85vw);
-  padding-bottom: 1.5em;
+.logoLink {
+  display: inline-block;
+  margin: 0 auto clamp(1.5rem, 4.5vh, 2.8rem);
+}
 
-  /* Centralização explícita: display block + margin auto garantem que
-     a logo fique centralizada independente do contexto pai */
+.logoPaginaContagem {
+  width: min(700px, 85vw);
+  height: auto;
   display: block;
-  margin: 0 auto;
-}
-
-.logo.preact:hover {
-  filter: drop-shadow(0 0 2em #673ab8aa);
 }
 
 .card {
+  width: 100%;
+  max-width: 100%;
   padding: 0;
+}
+
+.socialMediaFooter {
+  position: absolute;
+  right: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+  left: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .conteinerPagina {
+    padding: 5.5rem 0.85rem 6.5rem;
+  }
+
+  .logoPaginaContagem {
+    width: min(460px, 82vw);
+  }
+}
+
+@media (max-height: 640px) and (max-width: 600px) {
+  .conteinerPagina {
+    padding: 4.75rem 0.85rem 5.5rem;
+  }
+
+  .logoLink {
+    margin-bottom: 1.25rem;
+  }
 }

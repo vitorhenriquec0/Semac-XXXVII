@@ -1,0 +1,79 @@
+.socialMedia {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.socialMediaLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-family: var(--fonteVictorMono);
+}
+
+.socialMediaLink img {
+  width: 1.2em;
+  height: 1.2em;
+  object-fit: contain;
+  transition: filter 0.25s ease;
+}
+
+.btnSocialMedia {
+  box-sizing: border-box;
+  width: min(175px, 30vw);
+  height: clamp(30px, 5.5vw, 44px);
+  padding: 0 0.75rem;
+  background: rgba(11, 30, 13, 0.55);
+  border: 1px solid rgba(82, 171, 177, 0.36);
+  backdrop-filter: blur(4px);
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+  transition:
+    transform 0.25s ease-in-out,
+    background-color 0.25s ease-in-out,
+    border-color 0.25s ease-in-out,
+    color 0.25s ease-in-out,
+    box-shadow 0.25s ease-in-out;
+
+  /* texto */
+  font-size: clamp(10px, 1.8vw, 15px);
+  letter-spacing: 0.04em;
+}
+
+.btnSocialMedia:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: rgba(105, 230, 138, 0.14);
+  border-color: var(--VerdePrincipal);
+  color: var(--VerdePrincipal);
+  box-shadow: 0 0 14px rgba(105, 230, 138, 0.28);
+}
+
+.btnSocialMedia:hover img {
+  filter: drop-shadow(0 0 6px rgba(84, 198, 242, 0.75));
+}
+
+@media (max-width: 600px) {
+  .socialMedia {
+    width: 100%;
+    max-width: 380px;
+    gap: 0.45rem;
+  }
+
+  .btnSocialMedia {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 36px;
+    padding: 0 0.5rem;
+    font-size: clamp(10.5px, 2.9vw, 13px);
+  }
+}

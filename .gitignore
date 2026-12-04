@@ -32,3 +32,8 @@ dist-ssr
 /PRODUCT.md
 /.dockerignore
 /Dockerfile.dev
+
+# Environment variables
+.env
+.env.*
+!.env.example

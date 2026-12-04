@@ -1,43 +1,22 @@
-import React, { useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import './contagemRegressiva.css';
-import EncryptedText from '../EncryptedText/EncryptedText';
 
 const ContagemRegressiva = () => {
 
-    const [dataEvento, setDataEvento] = useState("2026-05-15T12:00:00");
-    const [incioContagem, setInicioContagem] = useState(true);
+    const [dataEvento] = useState("2027-09-13T12:00:00");
     const [tempoRestante, setTempoRestante] = useState(0);
 
     useEffect(() => {
-        if(incioContagem && dataEvento){
-            const intervaloContagem = setInterval(() => {
-                const tempoAtual = new Date().getTime();
-                const tempoParaEvento = new Date(dataEvento).getTime();
-                let tempoRestante = tempoParaEvento - tempoAtual;
-
-                if(tempoRestante <= 0){
-                    tempoRestante = 0;
-                    clearInterval(intervaloContagem);
-                }
-
-                setTempoRestante(tempoRestante);
-            }, 1000);
-
-            return () => clearInterval(intervaloContagem);
-        }
-    }, [incioContagem, dataEvento, tempoRestante]);
-
-    const formatarData = (data) => {
-        const opcoes = {
-            year: 'numeric',
-            month: 'long',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
+        const atualizarContagem = () => {
+            const restante = new Date(dataEvento).getTime() - Date.now();
+            setTempoRestante(Math.max(0, restante));
         };
-        return new Date(data).toLocaleDateString('pt-BR', opcoes);
-    };
+
+        atualizarContagem();
+        const intervalo = setInterval(atualizarContagem, 1000);
+
+        return () => clearInterval(intervalo);
+    }, [dataEvento]);
 
     const formatarTempo = (tempo) => {
         const segundos = Math.floor((tempo / 1000) % 60);
@@ -45,36 +24,44 @@ const ContagemRegressiva = () => {
         const horas = Math.floor((tempo / (1000 * 60 * 60)) % 24);
         const dias = Math.floor(tempo / (1000 * 60 * 60 * 24));
 
+        const blocos = [
+            { label: 'Dias', valor: dias.toString().padStart(2, '0'), ehSegundo: false },
+            { label: 'Horas', valor: horas.toString().padStart(2, '0'), ehSegundo: false },
+            { label: 'Minutos', valor: minutos.toString().padStart(2, '0'), ehSegundo: false },
+            { label: 'Segundos', valor: segundos.toString().padStart(2, '0'), ehSegundo: true },
+        ];
+
         return (
             <div className="tempoDiv">
-                <div className="tempoContador">
-                   <p> {dias.toString().padStart(2,"0")}</p> <span>Dias</span>
-                </div>
-                <div className="tempoContador">
-                    <p>{horas.toString().padStart(2,"0")}</p> <span>Horas</span>
-                </div>
-                <div className="tempoContador">
-                   <p>{minutos.toString().padStart(2,"0")}</p>  <span>Minutos</span>
-                </div>
-                <div className="tempoContador">
-                    <p>{segundos.toString().padStart(2,"0")}</p> <span>Segundos</span>
-                </div>
+                {blocos.map((bloco, index) => (
+                    <React.Fragment key={bloco.label}>
+                        <div className="tempoContador">
+                            <p
+                                key={bloco.ehSegundo ? bloco.valor : bloco.label}
+                                className={bloco.ehSegundo ? 'digitoSegundo' : ''}
+                            >
+                                {bloco.valor}
+                            </p>
+                            <span>{bloco.label}</span>
+                        </div>
+                        {index < blocos.length - 1 && (
+                            <span className="separadorTempo" aria-hidden="true">:</span>
+                        )}
+                    </React.Fragment>
+                ))}
             </div>
-        )
-    }
+        );
+    };
 
     return (
         <div className="contagemRegressiva">
-            <h1>
-                <EncryptedText
-                    text="Cuidado!!! Devs trabalhando"
-                    encryptedClass="encrypted-char"
-                    revealedClass="revealed-char"
-                />
-            </h1>
+            {tempoRestante > 0 ? (
+                formatarTempo(tempoRestante)
+            ) : (
+                <h1 className="eventoComecou">O evento começou!</h1>
+            )}
         </div>
     );
 };
-
 
 export default ContagemRegressiva;

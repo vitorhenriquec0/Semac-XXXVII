@@ -18,40 +18,44 @@ import TemaEvento from "./components/temaEvento/temaEvento.jsx";
 
 export function App() {
 
+    const showContagem = true;
+
   return (
     <>
-        {/*<PaginaContagem/>*/}
-        <div className="paperTextura"
-             style={{
-                 backgroundImage: `url(${paperTexture})`
-             }}/>
-         <NavPontos/>
-        <div style={{position: 'sticky'}}>
-            <Home/>
-        </div>
+        {showContagem ? (
+            <PaginaContagem />
+        ) : (
+            <>
+                <div className="paperTextura"/>
+                <NavPontos/>
+                <div style={{position: 'sticky'}}>
+                    <Home/>
+                </div>
 
-        <TemaEvento/>
+                <TemaEvento/>
 
-        <div>
-            <Sobre/>
-        </div>
-        <ContadorDiasEvento/>
-        {/*<div>*/}
-        {/*    <CronogramaBreve/>*/}
-        {/*</div>*/}
-        <div>
-            <Programacao/>
-        </div>
-        <div>
-            <Patrocinadores/>
-        </div>
-        <div>
-            <Doacao/>
-        </div>
-        <div>
-            <SobreComissao/>
-        </div>
-            <FooterNovo/>
+                <div>
+                    <Sobre/>
+                </div>
+                <ContadorDiasEvento/>
+                {/*<div>*/}
+                {/*    <CronogramaBreve/>*/}
+                {/*</div>*/}
+                <div>
+                    <Programacao/>
+                </div>
+                <div>
+                    <Patrocinadores/>
+                </div>
+                <div>
+                    <Doacao/>
+                </div>
+                <div>
+                    <SobreComissao/>
+                </div>
+                <FooterNovo/>
+            </>
+        )}
     </>
   )
 }
