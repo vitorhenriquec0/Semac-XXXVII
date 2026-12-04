@@ -106,14 +106,14 @@ html {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--vermelhoAuxDiretoria);
+  background: var(--VerdeAux2Apoio);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(231, 152, 57, 0.45);
+  background: rgba(60, 175, 52, 0.45);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(231, 152, 57, 0.7);
+  background: rgba(56, 144, 44, 0.7);
 }
 
 body {
