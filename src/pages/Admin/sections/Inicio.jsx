@@ -140,10 +140,13 @@ export default function Inicio({ podeAcessarFinanceiro = false, podeVerPrevisao 
 
                     <div className="linhaNomeCardInicio">
                         {podeAcessarFinanceiro ? (
-                            <Link href="/financeiro" className="cartaoIrFinanceiroInicio">
-                                <span className="tituloCartaoIrFinanceiroInicio">Ir para o financeiro</span>
-                                <span className="subtituloCartaoIrFinanceiroInicio">Acessar o painel financeiro da SEMAC</span>
-                            </Link>
+                            <div className="wrapperCartaoIrFinanceiroInicio">
+                                <Link href="/financeiro" className="cartaoIrFinanceiroInicio">
+                                    <span className="tituloCartaoIrFinanceiroInicio">Ir para o financeiro</span>
+                                    <span className="subtituloCartaoIrFinanceiroInicio">Acessar o painel financeiro da SEMAC</span>
+                                </Link>
+                            </div>
+                            
                         ) : podeGerenciarDoacoes ? (
                             /* Diretor de patrocínio: além da Previsão (leitura),
                                gerencia as Doações, que moram no /financeiro. */
@@ -167,7 +170,7 @@ export default function Inicio({ podeAcessarFinanceiro = false, podeVerPrevisao 
                 : (
                     <DashboardParcialAdmin
                         mostrarMinicursos={temAcessoDashboardMinicursos()}
-                        mostrarRanking={temAcessoDashboardRanking()}
+                        /* mostrarRanking={temAcessoDashboardRanking()} */
                     />
                 )}
 

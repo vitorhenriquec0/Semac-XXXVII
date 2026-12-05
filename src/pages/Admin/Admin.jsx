@@ -85,16 +85,17 @@ export default function Admin() {
     // padding do <nav>).
     const trilhoNavRef = useRef(null);
     const botoesNavRef = useRef({});
-    const [indicadorNav, setIndicadorNav] = useState({ left: 0, width: 0 });
+    const [indicadorNav, setIndicadorNav] = useState({ top: 0, height: 0 });
 
     useEffect(() => {
         function medirIndicador() {
             const trilho = trilhoNavRef.current;
             const botaoAtivo = botoesNavRef.current[secaoAtiva];
             if (!trilho || !botaoAtivo) return;
-            const trilhoRect = trilho.getBoundingClientRect();
-            const botaoRect = botaoAtivo.getBoundingClientRect();
-            setIndicadorNav({ left: botaoRect.left - trilhoRect.left, width: botaoRect.width });
+            setIndicadorNav({
+                top: botaoAtivo.offsetTop,
+                height: botaoAtivo.offsetHeight,
+            });
         }
         medirIndicador();
         window.addEventListener('resize', medirIndicador);
@@ -196,68 +197,81 @@ export default function Admin() {
 
     return (
         <div className="paginaAdmin">
+            
+            {/* cabeçalho */}
             <AdminHeader />
 
-            {/* ── Conteúdo ────────────────────────────────── */}
-            <main className="conteudoAdmin">
-                <section key={secaoAtiva} className="secaoAdmin">
-                    {secaoAtiva === 'inicio' && <Inicio podeAcessarFinanceiro={podeAcessarFinanceiro} podeVerPrevisao={podeVerPrevisao} podeGerenciarDoacoes={podeGerenciarDoacoes} />}
-                    {secaoAtiva === 'conteudo' && (
-                        <Conteudo
-                            eventos={eventos}
-                            setEventos={setEventos}
-                            carregando={carregandoEventos}
-                            erro={erroEventos}
+            <div className="layoutAdmin">
+                {/* menu lateral fixo */}
+                <nav className="navFlutuanteAdmin" aria-label="Seções do módulo de administração">
+                    <div className="trilhoNavFlutuanteAdmin" ref={trilhoNavRef}>
+                        <div
+                            className="indicadorNavFlutuanteAdmin"
+                            style={{ top: `${indicadorNav.top}px`, height: `${indicadorNav.height}px` }}
+                            aria-hidden="true"
                         />
-                    )}
-                    {secaoAtiva === 'pessoas' && (
-                        <Pessoas
-                            participantes={participantes}
-                            carregandoParticipantes={carregandoParticipantes}
-                            erroParticipantes={erroParticipantes}
-                            comissao={comissao}
-                            carregandoComissao={carregandoComissao}
-                            erroComissao={erroComissao}
-                            aoAtualizarPessoa={aoAtualizarPessoa}
-                            aoExcluirPessoa={aoExcluirPessoa}
-                        />
-                    )}
-                    {secaoAtiva === 'informacoes' && <InformacoesSemac />}
-                    {secaoAtiva === 'mensagens' && <Mensagens />}
-                </section>
-            </main>
-
-            {/* ── Navbar flutuante (desktop) ───────────────── */}
-            <nav className="navFlutuanteAdmin" aria-label="Seções do módulo de administração">
-                <div className="trilhoNavFlutuanteAdmin" ref={trilhoNavRef}>
-                    <div
-                        className="indicadorNavFlutuanteAdmin"
-                        style={{ left: `${indicadorNav.left}px`, width: `${indicadorNav.width}px` }}
-                        aria-hidden="true"
-                    />
-                    {secoesVisiveis.map((secao) => (
-                        <button
-                            key={secao.id}
-                            type="button"
-                            ref={(el) => { botoesNavRef.current[secao.id] = el; }}
-                            className={
-                                secaoAtiva === secao.id
-                                    ? 'itemNavFlutuanteAdmin itemNavFlutuanteAtivoAdmin'
-                                    : 'itemNavFlutuanteAdmin'
-                            }
-                            aria-current={secaoAtiva === secao.id ? 'page' : undefined}
-                            onClick={() => irParaSecaoAdmin(secao.id)}
-                        >
-                            {secao.rotulo}
+                        {secoesVisiveis.map((secao) => (
+                            <button
+                                key={secao.id}
+                                type="button"
+                                ref={(el) => { botoesNavRef.current[secao.id] = el; }}
+                                className={
+                                    secaoAtiva === secao.id
+                                        ? 'itemNavFlutuanteAdmin itemNavFlutuanteAtivoAdmin'
+                                        : 'itemNavFlutuanteAdmin'
+                                }
+                                aria-current={secaoAtiva === secao.id ? 'page' : undefined}
+                                onClick={() => irParaSecaoAdmin(secao.id)}
+                            >
+                                {secao.rotulo}
+                            </button>
+                        ))}
+                        <button type="button" className="itemNavFlutuanteAdmin itemNavFlutuanteSairAdmin" onClick={sair}>
+                            Sair
                         </button>
-                    ))}
-                    <button type="button" className="itemNavFlutuanteAdmin itemNavFlutuanteSairAdmin" onClick={sair}>
-                        Sair
-                    </button>
-                </div>
-            </nav>
+                    </div>
+                </nav>
 
-            {/* ── Menu FAB (só mobile; substitui a navbar acima) ── */}
+                {/* conteúdo */}
+                <div className="colunaDireitaAdmin">
+
+                    <main className="conteudoAdmin">
+                        <section key={secaoAtiva} className="secaoAdmin">
+                            {secaoAtiva === 'inicio' && (
+                                <Inicio
+                                    podeAcessarFinanceiro={podeAcessarFinanceiro}
+                                    podeVerPrevisao={podeVerPrevisao}
+                                    podeGerenciarDoacoes={podeGerenciarDoacoes}
+                                />
+                            )}
+                            {secaoAtiva === 'conteudo' && (
+                                <Conteudo
+                                    eventos={eventos}
+                                    setEventos={setEventos}
+                                    carregando={carregandoEventos}
+                                    erro={erroEventos}
+                                />
+                            )}
+                            {secaoAtiva === 'pessoas' && (
+                                <Pessoas
+                                    participantes={participantes}
+                                    carregandoParticipantes={carregandoParticipantes}
+                                    erroParticipantes={erroParticipantes}
+                                    comissao={comissao}
+                                    carregandoComissao={carregandoComissao}
+                                    erroComissao={erroComissao}
+                                    aoAtualizarPessoa={aoAtualizarPessoa}
+                                    aoExcluirPessoa={aoExcluirPessoa}
+                                />
+                            )}
+                            {secaoAtiva === 'informacoes' && <InformacoesSemac />}
+                            {secaoAtiva === 'mensagens' && <Mensagens />}
+                        </section>
+                    </main>
+                </div>
+            </div>
+
+            {/* menu FAB para mobile */}
             <MenuFabModulos
                 secoes={secoesVisiveis}
                 secaoAtiva={secaoAtiva}

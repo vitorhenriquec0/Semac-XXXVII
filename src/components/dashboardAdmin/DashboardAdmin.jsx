@@ -35,7 +35,7 @@ export default function DashboardAdmin() {
     const cards = [
         <CardVagasMinicursos key="minicursos" consulta={minicursos} aoAbrir={() => setModalAberto('minicursos')} />,
         <CardParticipantesPorDia key="participantesDia" consulta={participantesPorDia} aoAbrir={() => setModalAberto('participantesDia')} />,
-        <CardTopRanking key="ranking" consulta={ranking} aoAbrir={() => setModalAberto('ranking')} />,
+        // <CardTopRanking key="ranking" consulta={ranking} aoAbrir={() => setModalAberto('ranking')} />,
         <CardLeituraQr key="qr" consulta={checkins} aoAbrir={() => setModalAberto('qr')} />,
         <CardSorteiosRealizados key="sorteios" consulta={sorteios} aoAbrir={() => setModalAberto('sorteios')} />,
     ];
@@ -94,7 +94,7 @@ function CardMinicursosComModal() {
         </>
     );
 }
-
+/*
 function CardRankingComModal() {
     const ranking = usarConsultaPeriodica(buscarRankingDashboard, true);
     const [modalAberto, setModalAberto] = useState(false);
@@ -108,6 +108,7 @@ function CardRankingComModal() {
         </>
     );
 }
+*/
 
 /* ── Carrossel (mobile) / grade (desktop) ───────────────────────── */
 
@@ -278,8 +279,8 @@ function CardParticipantesPorDia({ consulta, aoAbrir }) {
    Souza Junior" → "Carlos Alberto"). Conectivos na segunda posição são
    pulados, senão "Maria da Silva" viraria "Maria da". O nome completo
    segue no title e no modal do ranking. */
-const CONECTIVOS_NOME_TOP_RANKING = ['de', 'da', 'do', 'dos', 'das', 'e'];
-
+//const CONECTIVOS_NOME_TOP_RANKING = ['de', 'da', 'do', 'dos', 'das', 'e'];
+/*
 function abreviarNomeTopRanking(nome) {
     const [primeiroNome, ...demaisNomes] = nome.trim().split(/\s+/);
     const segundoNome = demaisNomes.find(
@@ -317,6 +318,7 @@ function CardTopRanking({ consulta, aoAbrir }) {
         </CardDashboard>
     );
 }
+*/
 
 /* Mostra o que está acontecendo agora; havendo eventos em paralelo, soma
    as leituras deles. Sem evento no momento, mostra o total geral. */

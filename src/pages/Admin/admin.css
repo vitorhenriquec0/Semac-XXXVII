@@ -19,9 +19,9 @@
     flex-direction: column;
     min-height: 100vh;
     width: 100%;
-    background: #730835;
+    background: linear-gradient(135deg,var(--AzulBackground), var(--VerdeAuxApoio));
     color: #edecec;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     text-align: left;
 }
 
@@ -33,13 +33,16 @@
     display: flex;
     align-items: center;
     gap: 16px;
+    width: 100%;
     padding: 18px clamp(24px, 4vw, 52px);
+    background-color: rgba(0, 0, 0, 0.2);
     border-bottom: 1px solid rgba(252, 248, 245, 0.08);
+    box-sizing: border-box;
     flex-wrap: wrap;
 }
 
 .linkVoltarAdmin {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.82rem;
     font-weight: 600;
     color: rgba(252, 248, 245, 0.6);
@@ -52,19 +55,20 @@
 }
 
 .tituloCabecalhoAdmin {
-    font-family: 'Bungee', cursive;
+    font-family: 'Quantico', sans-serif;
+    font-style: italic;
     font-size: 1.1rem;
-    font-weight: 400;
+    text-transform: uppercase;
+    font-weight: 700;
     color: #edecec;
     margin: 0 auto 0 0;
 }
 
 /* ── Área de conteúdo ────────────────────────────────────────── */
-
 .conteudoAdmin {
     flex: 1;
     min-width: 0;
-    padding: clamp(24px, 4vw, 52px) clamp(24px, 4vw, 52px) 140px;
+    padding: clamp(24px, 4vw, 52px);
     box-sizing: border-box;
 }
 
@@ -72,51 +76,71 @@
 /* Fixa no rodapé, centrada; o indicador amarelo desliza atrás do item
    ativo (medido em JS) em vez de trocar de estilo abruptamente. */
 
+/* Container pai que divide a tela entre o menu (15%) e o conteúdo (85%) */
+.layoutAdmin {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    width: 100%;
+}
+
+.colunaDireitaAdmin {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── Menu lateral sólido (15% da tela) ───────────────────────── */
 .navFlutuanteAdmin {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
-    transform: translateX(-50%);
-    z-index: 50;
-    max-width: calc(100vw - 32px);
-    background: #850735;
-    border-radius: 9999px;
-    padding: 10px;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex: 0 0 15%;
+    min-width: 200px;
+    height: calc(100vh - 61px);
+    background: linear-gradient(180deg, #0b1e0d 0%, #092633 100%);
+    border-right: 1px solid var(--VerdePrincipal);
+    color: var(--Branco);
+    padding: 24px 12px;
+    box-sizing: border-box;
 }
 
 .trilhoNavFlutuanteAdmin {
     position: relative;
     display: flex;
+    flex-direction: column;
+    height: 100%;
     gap: 4px;
-    overflow-x: auto;
+    overflow-y: auto;
 }
 
 .indicadorNavFlutuanteAdmin {
     position: absolute;
-    top: 0;
-    height: 100%;
-    border-radius: 9999px;
-    background: #E79839;
-    transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, var(--VerdePrincipal), #54c6f2);
+    transition:
+        top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 0;
+    box-shadow: 0 0 8px rgba(126, 235, 155, 0.35);
 }
 
 .itemNavFlutuanteAdmin {
     position: relative;
     z-index: 1;
-    flex-shrink: 0;
+    width: 100%;
+    text-align: left;
     border: none;
     background: transparent;
-    padding: 13px 22px;
-    border-radius: 9999px;
+    padding: 14px 16px;
     color: rgba(252, 248, 245, 0.75);
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Quantico', sans-serif;
     font-size: 0.85rem;
-    font-weight: 600;
-    white-space: nowrap;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: 0.2s ease-in-out;
 }
 
 .itemNavFlutuanteAdmin:hover {
@@ -124,33 +148,32 @@
 }
 
 .itemNavFlutuanteAdmin:focus-visible {
-    outline: 2px solid #E79839;
-    outline-offset: 2px;
+    outline: 2px solid var(--VerdePrincipal);
+    outline-offset: -2px;
 }
 
 .itemNavFlutuanteAtivoAdmin,
 .itemNavFlutuanteAtivoAdmin:hover {
-    color: #730835;
+    color: var(--AzulBackground);
 }
 
-/* "Sair" fica na própria pill, mas com uma pequena separação visual do
-   grupo de seções — evita que pareça só mais uma aba de conteúdo. */
 .itemNavFlutuanteSairAdmin {
-    margin-left: 6px;
-    padding-left: 18px;
-    border-left: 1px solid rgba(252, 248, 245, 0.15);
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(252, 248, 245, 0.15);
     color: rgba(252, 248, 245, 0.55);
 }
 
 .itemNavFlutuanteSairAdmin:hover {
-    color: #e9897b;
+    color: var(--AzulSecundario);
 }
 
 .secaoAdmin {
-    /*max-width: 1080px;*/
+    max-width: 1080px;
+    width: 100%;
     margin: 0 auto;
     animation: entradaSecaoAdmin 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+}   
 
 @keyframes entradaSecaoAdmin {
     from {
