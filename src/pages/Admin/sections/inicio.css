@@ -247,9 +247,22 @@
 .formularioPerfilInicio {
     display: flex;
     flex-direction: column;
-    background: rgba(61, 1, 24, 0.35);
-    border: 1px solid rgba(252, 248, 245, 0.08);
-    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(11, 30, 13, 0.82) 0%,
+        rgba(10, 107, 142, 0.28) 100%
+    );
+    border: 1px solid var(--VerdePrincipal);
+    box-shadow: inset 0 0 14px rgba(105, 230, 138, 0.16);
+    color: var(--Branco);
+    clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+    );
     padding: 26px 26px 24px;
 }
 

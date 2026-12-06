@@ -3,7 +3,8 @@ import { useLocation } from 'wouter'
 import gsap from 'gsap'
 import './inscricao.css'
 import BoxInscricao from '../../components/BoxInscricao/BoxInscricao.jsx'
-import paperTexture from "../../assets/PAPER.png";
+import fundoGridVerde from '../../assets/FundoGridVerde.jpg'
+import FundoAnimado from '../../components/FundoAnimado/FundoAnimado.jsx'
 
 const Inscricao = () => {
     const containerRef = useRef(null)
@@ -28,9 +29,10 @@ const Inscricao = () => {
     return (
         <div className="conteinerInscricao" ref={containerRef}
              style={{
-                 backgroundImage: `url(${paperTexture})`
+                 backgroundImage: `url(${fundoGridVerde})`,
              }}
         >
+            <FundoAnimado />
             <button className="botaoVoltarInscricao" onClick={voltar}>&#8592; Voltar</button>
             <div className="inscricaoBox">
                 <BoxInscricao />

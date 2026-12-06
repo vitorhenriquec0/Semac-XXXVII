@@ -7,7 +7,7 @@ import { criarPagamentoCartao } from './apiPagamento.js'
 import { carregarMercadoPago } from './lib/carregarMercadoPago.js'
 import ModalRecuperarSenha from './ModalRecuperarSenha.jsx'
 import './boxInscricao.css'
-import logoRaios from '../../assets/logoSemacRaios.png'
+import logoSEMAC from '../../assets/SEMAC.svg'
 import qrCodePix from '../../assets/qr.png'
 import qrCodePixInsc from '../../assets/qr.png'
 
@@ -614,7 +614,7 @@ export default function BoxInscricao() {
             {/* ── Área de conteúdo com fade na troca de aba ────────── */}
             <div class={`areaAbasInscricao${abaSaindo ? ' areaAbasInscricaoSaindo' : ''}`}>
                 <div class="logoSemacEntrar">
-                    <img src={logoRaios} alt="SEMAC XXXVI — Semana Acadêmica da Computação" />
+                    <img src={logoSEMAC} alt="SEMAC XXXVI — Semana Acadêmica da Computação" />
                 </div>
 
                 {/* ── Formulário: Inscrever-se ──────────────────────── */}
@@ -713,6 +713,7 @@ export default function BoxInscricao() {
                                     value={form.senha}
                                     onInput={e => setField('senha', e.target.value)}
                                     senhaOk={senhaOk}
+                                    permitirVerSenha
                                     required
                                 />
                                 <div class="acoesEtapaInscricao">

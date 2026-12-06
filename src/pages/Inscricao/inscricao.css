@@ -13,9 +13,8 @@
     padding: 5rem 1.25rem 3rem;
     box-sizing: border-box;
     position: relative;
-    background-color: var(--vermelhoAuxDiretoria);
+    background-color: var(--VerdeAuxApoio);
     background-size: 110%;
-    background-blend-mode: overlay;
 }
 
 .conteinerInscricao::before {
@@ -35,19 +34,57 @@
     top: 1.5rem;
     left: 1.5rem;
     z-index: 2;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(
+        135deg,
+        rgba(11, 30, 13, 0.82) 0%,
+        rgba(10, 107, 142, 0.28) 100%
+    );
+    border: 1px solid var(--VerdePrincipal);
+    box-shadow: inset 0 0 14px rgba(105, 230, 138, 0.16);
     color: var(--Branco);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
+    clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+    );
+    color: var(--Branco);
+    font-family: 'Victor Mono', monospace;
     font-size: 1rem;
     padding: 0.5rem 1rem;
     border-radius: 8px;
     cursor: pointer;
     backdrop-filter: blur(8px);
-    transition: background 0.2s;
+    transition: 0.2s ease-in-out;
 }
-.botaoVoltarInscricao:hover { background: rgba(255, 255, 255, 0.22); }
+.botaoVoltarInscricao:hover {
+    background: linear-gradient(90deg, var(--VerdePrincipal), #54c6f2);
+    border-color: #54c6f2;
+    color: var(--Preto);
+}
+
+.botaoVoltarInscricao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(84, 198, 242, 0.35),
+        rgba(255, 255, 255, 0.45),
+        transparent
+    );
+    transform: skewX(-22deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.botaoVoltarInscricao:hover::before { left: 145%; }
 
 /* Box centralizado sobre a textura */
 .inscricaoBox {

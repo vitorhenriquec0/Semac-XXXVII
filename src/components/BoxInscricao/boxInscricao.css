@@ -1,18 +1,23 @@
-/* =================================================================
-   boxInscricao.css — cadastro e login da SEMAC XXXVI
-
-   O card segue o protótipo do design system: vermelho sólido, raio 25px
-   e sombra funda, com o amarelo de apoio reservado ao que decide o fluxo
-   (o direito a camiseta, o total e a ação principal de cada etapa).
-   ================================================================= */
-
 /* ── Box container ───────────────────────────────────────────── */
 
 .boxInscricao {
-    background: var(--vermelhoAuxDiretoria);
-    border: 1px solid rgba(252, 248, 245, 0.08);
+    background: linear-gradient(
+        135deg,
+        rgba(29, 77, 35, 0.685) 0%,
+        rgba(25, 68, 84, 0.28) 100%
+    );
+    border: 1px solid var(--VerdePrincipal);
+    box-shadow: inset 0 0 14px rgba(105, 230, 138, 0.16);
+    color: var(--Branco);
+    clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+    );
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
-    border-radius: 25px;
     padding: 2.25rem;
     color: var(--Branco);
     font-family: 'Montserrat', sans-serif;
@@ -26,8 +31,9 @@
     gap: 0.25rem;
     padding: 0.3rem;
     background: rgba(0, 0, 0, 0.28);
-    border-radius: 12px;
     margin-bottom: 1.5rem;
+    border: 1px solid rgba(252, 248, 245, 0.2);
+    transform: skewX(-3.5deg);
 }
 
 /* Inscrições fechadas: só a aba "Entrar", ocupando a largura toda. */
@@ -38,19 +44,21 @@
 .abaInscricao {
     background: none;
     border: none;
-    border-radius: 9px;
     color: rgba(252, 248, 245, 0.55);
-    font-family: 'Bungee', sans-serif;
+    font-family: 'Quantico', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
     font-size: 0.95rem;
     letter-spacing: 0.04em;
     padding: 0.8rem 0.5rem;
     cursor: pointer;
-    transition: color 0.2s, background-color 0.2s;
+    transition: 0.2s ease-in-out;
 }
 
 .abaInscricaoAtiva {
-    background: var(--AmareloAuxApoio);
-    color: var(--vermelhoAuxDiretoria);
+    background: var(--VerdePrincipal);
+    color: var(--Preto);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
 }
 
@@ -58,7 +66,7 @@
 
 .areaAbasInscricaoSaindo {
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease-in-out;
 }
 
 /* ── Animação de entrada das etapas ──────────────────────────── */
@@ -106,25 +114,24 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Bungee', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.65rem;
     flex-shrink: 0;
     transition: background-color 0.3s, border-color 0.3s, color 0.3s;
 }
 
 .passoEtapaInscricaoAtivo .numeroEtapaInscricao {
-    background: var(--AmareloAuxApoio);
-    border-color: var(--AmareloAuxApoio);
-    color: var(--vermelhoAuxDiretoria);
+    background: var(--VerdeAux2Apoio);
+    color: var(--Branco);
 }
 
 .passoEtapaInscricaoConcluido .numeroEtapaInscricao {
-    border-color: var(--AmareloAuxApoio);
-    color: var(--AmareloAuxApoio);
+    border-color: var(--VerdeAux2Apoio);
+    color: var(--Branco);
 }
 
 .nomeEtapaInscricao {
-    font-family: 'Bungee', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.62rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -156,7 +163,7 @@
 
 .tituloEtapaInscricao {
     margin: 0;
-    font-family: 'Bungee', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 1.15rem;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -186,20 +193,23 @@
 .botaoVoltarEtapaInscricao {
     flex: 1 1 120px;
     padding: 0.5rem;
-    border-radius: 8px;
     border: 1.5px solid rgba(252, 248, 245, 0.3);
     background: transparent;
     color: var(--Branco);
-    font-family: 'Bungee', sans-serif;
+    font-family: 'Quantico', sans-serif;
+    font-weight: 700;
     font-size: 0.85rem;
+    font-style: italic;
+    text-transform: uppercase;
     letter-spacing: 0.06em;
     cursor: pointer;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition: 0.2s ease-in-out;
+    transform: skewX(-3.5deg);
 }
 
 .botaoVoltarEtapaInscricao:hover {
-    border-color: var(--AmareloAuxApoio);
-    background: rgba(231, 152, 57, 0.08);
+    border-color: var(--VerdePrincipal);
+    background: rgba(105, 230, 138, 0.08);
 }
 
 .botaoVoltarEtapaInscricao:disabled {
@@ -227,7 +237,7 @@
 }
 
 .rotuloCampoInscricao {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.9rem;
     text-align: left;
     font-weight: 700;
@@ -237,9 +247,9 @@
 .inputCampoInscricao {
     background: transparent;
     border: none;
-    border-bottom: 1.5px solid var(--AmareloAuxApoio);
+    border-bottom: 1.5px solid var(--VerdeAux2Apoio);
     color: var(--Branco);
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.95rem;
     font-weight: 600;
     padding: 0.4rem 0.15rem;
@@ -319,7 +329,7 @@
 /* ── Checkbox "Sou estudante da UNESP" ───────────────────────── */
 
 .campoCheckboxUnespInscricao {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -333,7 +343,7 @@
     width: 16px;
     height: 16px;
     cursor: pointer;
-    accent-color: var(--AmareloAuxApoio);
+    accent-color: var(--VerdePrincipal);
 }
 
 /* ── Aviso de RA para e-mail institucional UNESP ─────────────── */
@@ -385,12 +395,25 @@
     gap: 0.6rem;
     padding: 1rem;
     margin-bottom: 0.75rem;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1.5px solid rgba(252, 248, 245, 0.2);
-    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(11, 30, 13, 0.82) 0%,
+        rgba(10, 107, 142, 0.28) 100%
+    );
+    border: 1px solid var(--VerdePrincipal);
+    box-shadow: inset 0 0 14px rgba(105, 230, 138, 0.16);
+    color: var(--Branco);
+    clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+    );
     cursor: pointer;
     text-align: left;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition: 0.2s ease-in-out;
     break-inside: avoid;
 }
 
@@ -398,14 +421,29 @@
     border-color: rgba(252, 248, 245, 0.4);
 }
 
+.cardIngressoInscricao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
 .cardIngressoInscricao:focus-visible {
-    outline: 2px solid var(--AmareloAuxApoio);
-    outline-offset: 2px;
+    background: linear-gradient(90deg, var(--VerdePrincipal), #54c6f2);
+    border-color: var(--Preto);
+    color: var(--Preto);
 }
 
 .cardIngressoInscricaoSelecionado {
-    background: rgba(231, 152, 57, 0.14);
-    border-color: var(--AmareloAuxApoio);
+    background: linear-gradient(90deg, var(--VerdePrincipal), #54c6f2);
+    border-color: #54c6f2;
+    color: var(--Preto);
 }
 
 .topoCardIngressoInscricao {
@@ -416,28 +454,36 @@
 }
 
 .nomeIngressoInscricao {
-    font-family: 'Bungee', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.95rem;
     letter-spacing: 0.02em;
     text-transform: uppercase;
 }
 
 .cardIngressoInscricaoSelecionado .nomeIngressoInscricao {
-    color: var(--AmareloAuxApoio);
+    color: var(--Preto);
 }
 
 .valorIngressoInscricao {
-    font-family: 'Bungee', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.8rem;
     white-space: nowrap;
-    color: var(--AmareloAuxApoio);
+    color: var(--Branco);
+}
+
+.cardIngressoInscricaoSelecionado .valorIngressoInscricao {
+    color: var(--Preto);
 }
 
 .sufixoDiariaInscricao {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.7rem;
     font-weight: 700;
     color: rgba(252, 248, 245, 0.55);
+}
+
+.cardIngressoInscricaoSelecionado .sufixoDiariaInscricao {
+    color: var(--Preto);
 }
 
 .labelGratisInscricao {
@@ -1057,19 +1103,29 @@
 .botaoConfirmarInscricao {
     padding: 1rem;
     border: none;
-    border-radius: 8px;
-    background-color: var(--AmareloAuxApoio);
-    color: var(--vermelhoAuxDiretoria);
-    font-family: 'Bungee', sans-serif;
+    background-color: var(--VerdePrincipal);
+    color: var(--Preto);
+    font-family: 'Quantico', sans-serif;
     font-size: 0.9rem;
+    font-weight: 700;
+    font-style: italic;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: filter 0.2s;
+    transition: 0.3s ease-in-out;
     margin-top: 0.25rem;
+    transform: skewX(-3.5deg);
 }
-.botaoConfirmarInscricao:hover    { filter: brightness(1.08); }
-.botaoConfirmarInscricao:disabled { opacity: 0.4; cursor: not-allowed; filter: none; }
+
+.botaoConfirmarInscricao:hover {
+    filter: brightness(1.08);
+    box-shadow:
+        inset 0 0 6px rgba(255, 255, 255, 0.3),
+        0 0 10px rgba(105, 230, 138, 0.65),
+        0 0 24px rgba(105, 230, 138, 0.4);
+}
+
+.botaoConfirmarInscricao:disabled { opacity: 0.0; cursor: not-allowed; filter: none; }
 
 /* ── Link "Esqueci minha senha" na aba Entrar ────────────────── */
 
@@ -1079,9 +1135,9 @@
     border: none;
     background: none;
     color: rgba(252, 248, 245, 0.75);
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;

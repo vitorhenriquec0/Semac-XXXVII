@@ -243,14 +243,16 @@
 /* ── Botões ──────────────────────────────────────────────────── */
 
 .botaoPrimarioFinancas {
-    background-color: #E79839;
+    background-color: var(--VerdePrincipal);
     color: #0B0B0B;
     border: 1px solid transparent;
     border-radius: 8px;
     padding: 0.65rem 1.15rem;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Quantico', sans-serif;
     font-size: 0.88rem;
     font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
     cursor: pointer;
     white-space: nowrap;
     transition: filter 0.18s ease;
@@ -289,8 +291,8 @@
 }
 
 .botaoFantasmaFinancas:hover {
-    border-color: #E79839;
-    color: #E79839;
+    border-color: var(--VerdePrincipal);
+    color: var(--VerdeAuxApoio);
 }
 
 /* ── Tabelas ─────────────────────────────────────────────────── */
@@ -445,12 +447,13 @@
 }
 
 .divisorFormularioFinancas {
-    font-family: 'Bungee', sans-serif;
-    font-size: 0.68rem;
+    font-family: 'Quantico', sans-serif;
+    font-size: 0.8rem;
     font-weight: 700;
+    font-style: italic;
     letter-spacing: 1.8px;
     text-transform: uppercase;
-    color: #E79839;
+    color: var(--VerdePrincipal);
     margin: 0 0 16px;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(252, 248, 245, 0.1);
@@ -472,7 +475,7 @@
 }
 
 .rotuloCampoFinancas {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.74rem;
     font-weight: 600;
     letter-spacing: 0.4px;
@@ -486,7 +489,7 @@
     color: #edecec;
     border-radius: 8px;
     padding: 10px 12px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Victor Mono', monospace;
     font-size: 0.88rem;
     width: 100%;
     box-sizing: border-box;
@@ -496,7 +499,7 @@
 
 .entradaFormularioFinancas:focus {
     outline: none;
-    border-color: #E79839;
+    border-color: var(--VerdePrincipal);
 }
 
 .entradaFormularioFinancas:disabled {
