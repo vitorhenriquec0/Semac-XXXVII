@@ -7,12 +7,12 @@
   position: fixed;
   inset: 0;
   z-index: 48;
-  background: rgba(30, 2, 15, 0.72);
+  background: rgba(0, 22, 4, 0.704);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: 0.3s ease-in-out;
 }
 
 .fundoEscuroAbertoMenuFabModulos {
@@ -67,13 +67,13 @@
 }
 
 .itemMenuFabModulos:focus-visible {
-  outline: 2px solid var(--AmareloAuxApoio);
+  outline: 2px solid var(--VerdePrincipal);
   outline-offset: 4px;
   border-radius: 9999px;
 }
 
 .rotuloItemMenuFabModulos {
-  font-family: var(--fonteTituloBungee);
+  font-family: var(--FonteQuantico);
   font-size: 12px;
   letter-spacing: 0.06em;
   color: #FCF8F5;
@@ -82,7 +82,7 @@
 }
 
 .itemAtivoMenuFabModulos .rotuloItemMenuFabModulos {
-  color: var(--AmareloAuxApoio);
+  color: var(--VerdePrincipal);
 }
 
 .marcadorItemMenuFabModulos {
@@ -93,40 +93,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--fonteTituloBungee);
+  font-family: var(--fonteVictorMono);
+  font-weight: 700;
   font-size: 14px;
+  text-transform: uppercase;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   transition: box-shadow 0.25s ease;
 }
 
 .itemAtivoMenuFabModulos .marcadorItemMenuFabModulos {
-  box-shadow: 0 0 0 3px var(--AmareloAuxApoio);
+  box-shadow: 0 0 0 1px var(--VerdePrincipal);
 }
 
-.marcadorAmareloMenuFabModulos {
-  background: var(--AmareloAuxApoio);
-  color: var(--vermelhoAuxDiretoria);
+.marcadorItemMenuFabModulos {
+  background: linear-gradient(180deg, var(--VerdePrincipal) 50%, var(--VerdeAux2Apoio) 100%);
+  color: var(--Preto);
 }
 
-.marcadorAzulMenuFabModulos {
-  background: var(--azulConteudo);
-  color: #FCF8F5;
-}
-
-.marcadorRosaMenuFabModulos {
-  background: var(--rosaMarketing);
-  color: #FCF8F5;
-}
-
-.marcadorVermelhoMenuFabModulos {
-  background: var(--vermelhoDiretoria);
-  color: #FCF8F5;
-}
-
-.marcadorPetroleoMenuFabModulos {
-  background: #469197;
-  color: #FCF8F5;
-}
 
 /* "Sair" se separa do grupo de seções por uma linha e usa tom de alerta,
    para não ser lido como mais uma aba. */
@@ -137,13 +120,13 @@
 }
 
 .itemSairMenuFabModulos .rotuloItemMenuFabModulos {
-  color: #e9897b;
+  color: var(--AzulSecundario);
 }
 
 .marcadorSairMenuFabModulos {
-  background: #3D0118;
-  color: #e9897b;
-  box-shadow: inset 0 0 0 1.5px rgba(233, 137, 123, 0.55), 0 4px 20px rgba(0, 0, 0, 0.35);
+  background: var(--AzulSecundario);
+  color: var(--AzulBackground);
+  box-shadow: inset 0 0 0 1.5px rgba(12, 16, 52, 0.55), 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* Atalho para outro módulo: laranja tracejado, igual ao cartão
@@ -154,14 +137,11 @@
   border-bottom: 1px solid rgba(252, 248, 245, 0.15);
 }
 
-.itemAtalhoExternoMenuFabModulos .rotuloItemMenuFabModulos {
-  color: #E79839;
-}
 
 .marcadorAtalhoExternoMenuFabModulos {
-  background: #3D0118;
-  color: #E79839;
-  border: 1.5px dashed rgba(231, 152, 57, 0.75);
+  background: linear-gradient(90deg, var(--VerdePrincipal), #54c6f2);
+  border-color: #54c6f2;
+  color: var(--Preto);
 }
 
 .botaoFabMenuModulos {
@@ -174,7 +154,7 @@
   padding: 0;
   border: none;
   border-radius: 9999px;
-  background: var(--AmareloAuxApoio);
+  background: var(--VerdePrincipal);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
@@ -200,7 +180,7 @@
   width: 24px;
   height: 3px;
   border-radius: 2px;
-  background: var(--vermelhoAuxDiretoria);
+  background: var(--VerdeAuxApoio);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
 }
 

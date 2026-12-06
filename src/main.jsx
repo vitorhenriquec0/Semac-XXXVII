@@ -38,10 +38,13 @@ function CarregandoRota() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: '#730835',
+            background: '#0B1E0D',
             color: '#edecec',
-            fontFamily: "'Bungee', sans-serif",
+            fontFamily: "'Quantico', sans-serif",
             fontSize: '0.9rem',
+            fontWeight: 700,
+            fontStyle: 'italic',
+            textTransform: 'uppercase',
             letterSpacing: '0.04em',
         }}>
             CARREGANDO...

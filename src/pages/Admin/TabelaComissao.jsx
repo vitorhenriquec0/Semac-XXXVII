@@ -29,7 +29,7 @@ const PAPEIS_COMISSAO = [
     { valor: 'DIRETOR_PATROCINIO', rotulo: 'Diretor(a) de Patrocínio' },
     { valor: 'DIRETOR_APOIO',      rotulo: 'Diretor(a) de Apoio' },
     { valor: 'DIRETOR_MARKETING',  rotulo: 'Diretor(a) de Marketing' },
-    { valor: 'PRESIDENTE',         rotulo: 'Presidente' },
+    { valor: 'PRESIDENTE',         rotulo: 'Presidência' },
 ]
 const ROTULO_ROLE = Object.fromEntries(PAPEIS_COMISSAO.map(p => [p.valor, p.rotulo]))
 
