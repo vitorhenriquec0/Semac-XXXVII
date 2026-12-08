@@ -6,9 +6,9 @@ const BtnContato = () => {
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
         const assunto = encodeURIComponent('[Contato via Site] Assunto:');
         if (isMobile) {
-            window.location.href = `mailto:apoio@semac.cc?subject=${assunto}`;
+            window.location.href = `mailto:patrocinio@semac.cc?subject=${assunto}`;
         } else {
-            window.open(`https://mail.google.com/mail/?view=cm&to=apoio@semac.cc&su=${assunto}`, '_blank');
+            window.open(`https://mail.google.com/mail/?view=cm&to=patrocinio@semac.cc&su=${assunto}`, '_blank');
         }
     };
 
