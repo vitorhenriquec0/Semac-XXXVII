@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {BoxEstatistica} from "../../components/BoxEstatistica/boxEstatistica.jsx";
 import './sobre.css'
-import paperTexture from '../../assets/PAPER.png'
 import SobreFotos from "../../components/BoxSobreFotos/sobreFotos.jsx";
 import imgQuemSomos from '../../assets/BoxSobre/apresentacaoTrabalhos.png';
 import imgOQueOferecemos from '../../assets/BoxSobre/oQueOferecemos.png';

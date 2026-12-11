@@ -1,6 +1,5 @@
 import { useState } from "preact/hooks";
 import "./sobreComissao.css";
-import paperTexture from '../../assets/PAPER.png'
 import { comissoes } from '../../data/fotos.js';
 
 import SplitText from '../../components/cronogramaFiltro/SplitText';

@@ -2,7 +2,6 @@ import EmBreveHeroText from '../../components/emBreve/EmBreveHeroText.jsx';
 import EmBreveInfoCard from '../../components/emBreve/EmBreveInfoCard.jsx';
 import { DATA_ANUNCIO } from '../../components/emBreve/tokens.js';
 import './cronogramaBreve.css';
-import paperTexture from '../../assets/PAPER.png'
 
 const formatarDataICS = (data) =>
   data.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';

@@ -1,6 +1,5 @@
 import logoSemac from '/src/assets/logotipo.svg';
 import './footerNovo.css';
-import paperTexture from '/src/assets/PAPER.png'
 
 // ── Ícones ─────────────────────────────────────────────────────────
 

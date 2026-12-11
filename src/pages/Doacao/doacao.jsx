@@ -2,7 +2,6 @@ import "./doacao.css";
 import DoacaoQRCode from "../../components/ComponentesDoacao/DoacaoQRCode.jsx";
 import ComoSuaDoacaoAjuda from "../../components/ComponentesDoacao/ComoSuaDoacaoAjudaV2.jsx";
 import riscoGiz from "../../assets/riscoGiz.png";
-import paperTexture from "../../assets/PAPER.png";
 
 const doacao = () => {
     return(

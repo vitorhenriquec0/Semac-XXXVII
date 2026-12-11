@@ -2,7 +2,6 @@ import { useLocation } from 'wouter'
 import CarrosselPatrocinadores from '../../components/CarrosselPatrocinadores/CarrosselPatrocinadores.jsx'
 import { EX_PATROCINADORES }  from '../../data/exPatrocinadores.js'
 import './patrocinadoresCompacto.css'
-import paperTexture from '../../assets/PAPER.png'
 
 export default function PatrocinadoresCompacto() {
     const [, navigate] = useLocation()

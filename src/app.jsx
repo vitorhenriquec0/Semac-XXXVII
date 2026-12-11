@@ -9,7 +9,6 @@ import PatrocinadoresCompacto from "./pages/PatrocinadoresCompacto/Patrocinadore
 import Patrocinadores from "./pages/Patrocinadores/Patrocinadores.jsx"
 import Programacao from "./pages/Programacao/programacao.jsx"
 import { NavPontos } from "./components/NavPontos/navPontos.jsx";
-import paperTexture from './assets/PAPER.png';
 import ContagemRegressiva from "./components/contagemRegressiva/contagemRegressiva.jsx";
 import {PaginaContagem} from "./pages/page/PaginaContagem.jsx";
 import ContadorDiasEvento from "./components/contadorDiasEvento/contadorDiasEvento.jsx";

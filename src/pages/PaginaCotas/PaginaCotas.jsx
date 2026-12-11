@@ -4,7 +4,6 @@ import { COTAS } from '../../data/cotas.js'
 import { listarCotas } from '../Financas/data/apiCotas.js'
 import { formatarCentavos } from '../Financas/utils/moeda.js'
 import './paginaCotas.css'
-import paperTexture from "../../assets/PAPER.png";
 
 const EMAIL_COMISSAO = 'patrocinio@semac.cc'
 
