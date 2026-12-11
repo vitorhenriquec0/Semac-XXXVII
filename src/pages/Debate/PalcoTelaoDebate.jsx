@@ -1,6 +1,6 @@
 import './palcoTelaoDebate.css';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import logoSemac from '../../assets/Logo_Semac_2026.svg';
+import logoSemac from '../../assets/SEMAC.svg';
 import waveSuperiorTelaoDebate from './assets/waveSuperiorTelaoDebate.svg';
 import waveInferiorTelaoDebate from './assets/waveInferiorTelaoDebate.svg';
 import { urlFotoPalestrante } from '../Admin/data/apiEventos.js';

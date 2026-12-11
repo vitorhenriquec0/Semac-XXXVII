@@ -1,85 +1,3 @@
-import ana from '../assets/fotosPessoas/ana.png';
-import Arthur from '../assets/fotosPessoas/Arthur.png';
-import Beatriz from '../assets/fotosPessoas/Beatriz.png'; // adicionar .png ao arquivo
-import Berti from '../assets/fotosPessoas/Berti.png';
-import Carlos from '../assets/fotosPessoas/Carlos.png'; // adicionar .png ao arquivo
-import casanova from '../assets/fotosPessoas/casanova.png';
-import Daniel from '../assets/fotosPessoas/Daniel.png';
-import Enrico from '../assets/fotosPessoas/Enrico.png';
-import Freitas from '../assets/fotosPessoas/Freitas.png';
-import Galocha from '../assets/fotosPessoas/Galocha.png'; // adicionar .png ao arquivo
-import Gomes from '../assets/fotosPessoas/Gomes.png'; // adicionar .png ao arquivo
-import guilherme_foto from '../assets/fotosPessoas/guilherme-foto.png';
-import Guta from '../assets/fotosPessoas/Guta.png';
-import Heitor from '../assets/fotosPessoas/Heitor.png'; // adicionar .png ao arquivo
-import Helena from '../assets/fotosPessoas/Helena.png';
-import hugo from '../assets/fotosPessoas/hugo.png';
-import Joao_victor from '../assets/fotosPessoas/Joao_victor.png'; // adicionar .png ao arquivo
-import luis from '../assets/fotosPessoas/luis.png';
-import MARI from '../assets/fotosPessoas/MARI.PNG';
-import Maria_Clara from '../assets/fotosPessoas/Maria_Clara.png'; // adicionar .png ao arquivo
-import Maria_Rodrigues from '../assets/fotosPessoas/Maria_Rodrigues.png';
-import MATEUS from '../assets/fotosPessoas/MATEUS.PNG';
-import Midori from '../assets/fotosPessoas/Midori.png';
-import Miguel from '../assets/fotosPessoas/Miguel.png';
-import mirian from '../assets/fotosPessoas/mirian.png';
-import Paulo from '../assets/fotosPessoas/Paulo.png'; // adicionar .png ao arquivo
-import possari from '../assets/fotosPessoas/possari.png';
-import ravi from '../assets/fotosPessoas/ravi.png';
-import Ricardo from '../assets/fotosPessoas/Ricardo.png';
-import richard from '../assets/fotosPessoas/richard.png';
-import Rodrigo from '../assets/fotosPessoas/Rodrigo.png';
-import fotoSuper from '../assets/fotosPessoas/super.png'; // "super" é palavra reservada
-import takeshi from '../assets/fotosPessoas/takeshi.png';
-import Vincent from '../assets/fotosPessoas/Vincent.png'; // adicionar .png ao arquivo
-import Vitor from '../assets/fotosPessoas/Vitor.png';
-import Vitoria from '../assets/fotosPessoas/Vitoria.png';
-import wally from '../assets/fotosPessoas/wally.png';
-import dantas from '../assets/fotosPessoas/dantas.png';
-import adriana from '../assets/fotosPessoas/adriana.jpeg';
-
-export {
-    ana,
-    Arthur,
-    Beatriz,
-    Berti,
-    Carlos,
-    casanova,
-    Daniel,
-    Enrico,
-    Freitas,
-    Galocha,
-    Gomes,
-    guilherme_foto,
-    Guta,
-    Heitor,
-    Helena,
-    hugo,
-    Joao_victor,
-    luis,
-    MARI,
-    Maria_Clara,
-    Maria_Rodrigues,
-    MATEUS,
-    Midori,
-    Miguel,
-    mirian,
-    Paulo,
-    possari,
-    ravi,
-    Ricardo,
-    richard,
-    Rodrigo,
-    fotoSuper,
-    takeshi,
-    Vincent,
-    Vitor,
-    Vitoria,
-    wally,
-    dantas,
-    adriana
-};
-
 export const comissoes = [
     {
         id: 'presidencia',
@@ -96,9 +14,9 @@ export const comissoes = [
             color: 'var(--vermelhoDiretoria)',
         },
         membros: [
-            { foto: Maria_Clara, nome: 'Maria Clara', cargo: 'Presidente' },
-            { foto: adriana, nome: 'Profa. Dra. Adriana Barbosa', cargo: 'Coordenadora' },
-            { foto: Vitoria, nome: 'Vitória Reis', cargo: 'Vice-Presidente' },
+            { nome: 'Maria Clara', cargo: 'Presidente' },
+            { nome: 'Profa. Dra. Adriana Barbosa', cargo: 'Coordenadora' },
+            { nome: 'Vitória Reis', cargo: 'Vice-Presidente' },
         ],
     },
     {
@@ -114,12 +32,12 @@ export const comissoes = [
             color: 'var(--azulConteudo)',
         },
         membros: [
-            { foto: ana, nome: 'Ana Clara', cargo: 'Diretora' },
-            { foto: MARI, nome: 'Mariana Rosset', cargo: 'Membro' },
-            { foto: Guta, nome: 'Maria Augusta', cargo: 'Membro' },
-            { foto: MATEUS, nome: 'Mateus Tavares', cargo: 'Membro' },
-            { foto: Galocha, nome: 'Galocha', cargo: 'Membro' },
-            { foto: casanova, nome: 'Júlio Telles Casanova', cargo: 'Membro' },
+            { nome: 'Ana Clara', cargo: 'Diretora' },
+            { nome: 'Mariana Rosset', cargo: 'Membro' },
+            { nome: 'Maria Augusta', cargo: 'Membro' },
+            { nome: 'Mateus Tavares', cargo: 'Membro' },
+            { nome: 'Galocha', cargo: 'Membro' },
+            { nome: 'Júlio Telles Casanova', cargo: 'Membro' },
         ],
     },
     {
@@ -135,14 +53,14 @@ export const comissoes = [
             color: 'var(--AmareloAuxApoio)',
         },
         membros: [
-            { foto: Enrico, nome: 'Enrico Gorzelak', cargo: 'Diretor' },
-            { foto: fotoSuper, nome: 'João Rampim', cargo: 'Membro' },
-            { foto: Paulo, nome: 'Paulo Sérgio', cargo: 'Membro' },
-            { foto: Vincent, nome: 'Vincent Frias', cargo: 'Membro' },
-            { foto: mirian, nome: 'Mirian Jaeger', cargo: 'Membro' },
-            { foto: Freitas, nome: 'Matheus Freitas', cargo: 'Membro' },
-            { foto: Gomes, nome: 'Matheus Gomes', cargo: 'Membro' },
-            { foto: Rodrigo, nome: 'Rodrigo Souza', cargo: 'Membro' },
+            { nome: 'Enrico Gorzelak', cargo: 'Diretor' },
+            { nome: 'João Rampim', cargo: 'Membro' },
+            { nome: 'Paulo Sérgio', cargo: 'Membro' },
+            { nome: 'Vincent Frias', cargo: 'Membro' },
+            { nome: 'Mirian Jaeger', cargo: 'Membro' },
+            { nome: 'Matheus Freitas', cargo: 'Membro' },
+            { nome: 'Matheus Gomes', cargo: 'Membro' },
+            { nome: 'Rodrigo Souza', cargo: 'Membro' },
         ],
     },
     {
@@ -158,12 +76,12 @@ export const comissoes = [
             color: 'var(--rosaMarketing)',
         },
         membros: [
-            { foto: Miguel, nome: 'Miguel Augusto', cargo: 'Diretor' },
-            { foto: Joao_victor, nome: 'Vitor Vitor', cargo: 'Membro' },
-            { foto: Vitor, nome: 'Vítor Henrique', cargo: 'Membro' },
-            { foto: Beatriz, nome: 'Beatriz', cargo: 'Membro' },
-            { foto: Helena, nome: 'Helena', cargo: 'Membro' },
-            { foto: Heitor, nome: 'Heitor Rogério', cargo: 'Membro' },
+            { nome: 'Miguel Augusto', cargo: 'Diretor' },
+            { nome: 'Vitor Vitor', cargo: 'Membro' },
+            { nome: 'Vítor Henrique', cargo: 'Membro' },
+            { nome: 'Beatriz', cargo: 'Membro' },
+            { nome: 'Helena', cargo: 'Membro' },
+            { nome: 'Heitor Rogério', cargo: 'Membro' },
         ],
     },
     {
@@ -180,11 +98,11 @@ export const comissoes = [
             color: 'var(--rosaMarketing)',
         },
         membros: [
-            { foto: Carlos, nome: 'Carlos Alberto', cargo: 'Diretor' },
-            { foto: Maria_Rodrigues, nome: 'Maria Rodrigues', cargo: 'Membro' },
-            { foto: guilherme_foto, nome: 'Guilherme Soares', cargo: 'Membro' },
-            { foto: ravi, nome: 'Ravi Bellini', cargo: 'Membro' },
-            { foto: Arthur, nome: 'Arthur Rezende', cargo: 'Membro' },
+            { nome: 'Carlos Alberto', cargo: 'Diretor' },
+            { nome: 'Maria Rodrigues', cargo: 'Membro' },
+            { nome: 'Guilherme Soares', cargo: 'Membro' },
+            { nome: 'Ravi Bellini', cargo: 'Membro' },
+            { nome: 'Arthur Rezende', cargo: 'Membro' },
         ],
     },
     {
@@ -201,13 +119,13 @@ export const comissoes = [
             color: '#94499E',
         },
         membros: [
-            { foto: takeshi, nome: 'Leonardo Takeshi', cargo: 'Diretor' },
-            { foto: hugo, nome: 'Hugo Tartari', cargo: 'Membro' },
-            { foto: Ricardo, nome: 'Ricardo Martins', cargo: 'Membro' },
-            { foto: Midori, nome: 'Clarisse Torres', cargo: 'Membro' },
-            { foto: dantas, nome: 'João Dantas', cargo: 'Membro' },
-            { foto: wally, nome: 'Walysson C. B. de Carvalho', cargo: 'Membro' },
-            { foto: luis, nome: 'Luís Passoni', cargo: 'Membro' },
+            { nome: 'Leonardo Takeshi', cargo: 'Diretor' },
+            { nome: 'Hugo Tartari', cargo: 'Membro' },
+            { nome: 'Ricardo Martins', cargo: 'Membro' },
+            { nome: 'Clarisse Torres', cargo: 'Membro' },
+            { nome: 'João Dantas', cargo: 'Membro' },
+            { nome: 'Walysson C. B. de Carvalho', cargo: 'Membro' },
+            { nome: 'Luís Passoni', cargo: 'Membro' },
         ],
     },
 ];

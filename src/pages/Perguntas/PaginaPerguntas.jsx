@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'preact/hooks';
 import { lerSessao, temSessaoValida, temAcessoParticipante, temAcessoAdmin } from '../../auth/sessao.js';
 import { listarDebatesAbertosPerguntas, enviarPerguntaPublica } from './apiPerguntas.js';
 import ModalLoginPerguntas from './ModalLoginPerguntas.jsx';
+import logoSemacHorizontal from '../../assets/SEMAC.svg';
 import './paginaPerguntas.css';
 
 /* /perguntas — página pública para mandar pergunta aos debates. É o link

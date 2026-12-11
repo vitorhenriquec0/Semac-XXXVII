@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './ModalPatrocinadores.css';
 import patrocinadores from './Patrocinadores.json';
+import visumLogo from '../../assets/exPatrocinador/visum.svg';
 import CardPatrocinadores from './CardPatrocinadores'
 import ModalDescPatrocinador from './ModalDescPatrocinador'
 
@@ -11,7 +12,7 @@ import ModalDescPatrocinador from './ModalDescPatrocinador'
     if (!categorias[categoria]) {
         categorias[categoria] = [];
     }
-     categorias[categoria].push(item);
+     categorias[categoria].push({ ...item, logo: visumLogo });
 
     return categorias;
 }, {});

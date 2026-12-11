@@ -146,28 +146,6 @@
     to   { transform: translateX(-40%); }
 }
 
-@keyframes waveFloatUp {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50%       { transform: translateX(-50%) translateY(-7px); }
-}
-
-@keyframes waveFloatDown {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50%       { transform: translateX(-50%) translateY(7px); }
-}
-
-.ondaCimaHome {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 100%;
-    z-index: 2;
-    animation: waveFloatUp 5s ease-in-out infinite;
-}
-
-.ondaCimaHomeMobile { display: none; }
-
-
 @media (max-width: 768px) {
     .imagemFotosHome {
         left: 50%;
@@ -194,35 +172,6 @@
         transform: translateX(-50%) translateY(1px);
     }
 
-    .ondaCimaHomeDesktop { display: none; }
-    .ondaCimaHomeMobile  {
-        display: block;
-        animation: none;
-        position: absolute;
-        top: 8%;
-        left: 50%;
-        width: 100%;
-        z-index: 3;
-        transform: translate(-50%, -50%);
-    }
-
-}
-
-.ondaBaixoHome {
-    animation: none;
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 100%;
-    z-index: 3;
-    transform: translate(-50%, -50%);
-}
-
-.ondaBaixoHomeMobile { display: none; }
-
-@media (max-width: 768px) {
-    .ondaBaixoHomeDesktop { display: none; }
-    .ondaBaixoHomeMobile  { display: block; }
 }
 
 /* Monitores grandes (≥ 2560px): o botão volta a crescer — em monitor

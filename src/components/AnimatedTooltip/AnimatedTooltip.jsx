@@ -5,7 +5,7 @@ import './AnimatedTooltip.css';
 function TooltipItem({ membro, index }) {
     const containerRef = useRef(null);
     const tooltipRef = useRef(null);
-    const [carregada, setCarregada] = useState(false);
+    const inicial = membro.nome.trim().charAt(0).toUpperCase();
 
     useLayoutEffect(() => {
         gsap.set(tooltipRef.current, {
@@ -65,12 +65,7 @@ function TooltipItem({ membro, index }) {
                 <p className="nomeTooltip">{membro.nome}</p>
                 <p className="cargoTooltip">{membro.cargo}</p>
             </div>
-            <img
-                src={membro.foto}
-                alt={membro.nome}
-                className={`fotoTooltip${carregada ? ' fotoTooltipCarregada' : ''}`}
-                onLoad={() => setCarregada(true)}
-            />
+            <div className="fotoTooltip" role="img" aria-label={membro.nome}>{inicial}</div>
         </div>
     );
 }

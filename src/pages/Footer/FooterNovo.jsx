@@ -1,4 +1,4 @@
-import logoSemac from '/src/assets/logotipo.svg';
+import logoSemac from '../../assets/SEMAC.svg';
 import './footerNovo.css';
 
 // ── Ícones ─────────────────────────────────────────────────────────

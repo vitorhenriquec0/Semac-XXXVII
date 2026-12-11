@@ -1,7 +1,6 @@
 import "./doacao.css";
 import DoacaoQRCode from "../../components/ComponentesDoacao/DoacaoQRCode.jsx";
 import ComoSuaDoacaoAjuda from "../../components/ComponentesDoacao/ComoSuaDoacaoAjudaV2.jsx";
-import riscoGiz from "../../assets/riscoGiz.png";
 
 const doacao = () => {
     return(
@@ -17,7 +16,6 @@ const doacao = () => {
                         <span className="textoAmarelo">toda ajuda é de grande importância.</span>
                     </p>
 
-                    <img src={riscoGiz} alt="" className="imagemRiscoDoacao" aria-hidden="true" />
                     <ComoSuaDoacaoAjuda/>
                 </div>
                 <div className="colunaDireitaDoacao" >

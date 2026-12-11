@@ -31,16 +31,13 @@
     width: 58px;
     height: 58px;
     border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: 2px solid var(--vermelhoAuxDiretoria);
-    display: block;
-    opacity: 0;
-    transition: transform 0.2s ease, opacity 0.4s ease;
-}
-
-.fotoTooltip.fotoTooltipCarregada {
-    opacity: 1;
+    background: var(--vermelhoDiretoria);
+    color: var(--Branco);
+    font-weight: 700;
 }
 
 .itemTooltip:hover .fotoTooltip {
@@ -85,7 +82,6 @@
     .fotoTooltip {
         width: 50px;
         height: 50px;
-        transition: transform 0.2s ease, opacity 0.4s ease;
     }
 
     /* 4 itens × 50px com -10px overlap = 170px; força quebra após o 4º */
